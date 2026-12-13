@@ -57,42 +57,33 @@ limiter = Limiter(
 PACKAGES = [
     {
         "name": "Essential",
-        "tagline": "A simple, considered session.",
-        "description": (
-            "Ideal for portraits, personal projects "
-            "and individual shoots."
-        ),
+        "tagline": "The key moments, thoughtfully captured.",
+        "description": "Ideal for smaller events and shorter celebrations.",
         "includes": [
-            "Pre-shoot conversation",
-            "One photography session",
-            "Carefully edited digital images"
+            "Pre-event conversation",
+            "Focused event coverage",
+            "Edited digital photographs"
         ]
     },
     {
         "name": "Signature",
-        "tagline": "A little more room to tell the story.",
-        "description": (
-            "For people, places and creative projects "
-            "that need extra coverage."
-        ),
+        "tagline": "More time to capture the atmosphere.",
+        "description": "For events that deserve broader coverage.",
         "includes": [
-            "Planning and creative direction",
-            "Extended photography session",
-            "Curated edited digital gallery"
+            "Pre-event planning",
+            "Extended event coverage",
+            "Curated edited gallery"
         ],
         "featured": True
     },
     {
         "name": "Full Story",
-        "tagline": "Thoughtful coverage from beginning to end.",
-        "description": (
-            "For events and larger projects where "
-            "every detail matters."
-        ),
+        "tagline": "From the first moments to the final details.",
+        "description": "For full-day events and larger occasions.",
         "includes": [
-            "Pre-event planning",
-            "Extended event coverage",
-            "Edited highlight gallery"
+            "Detailed event planning",
+            "Comprehensive event coverage",
+            "Full edited highlight gallery"
         ]
     }
 ]
@@ -106,10 +97,18 @@ PACKAGES = [
 
 @app.get("/static/<path:filename>", endpoint="static")
 def static_assets(filename):
-    if filename != "css/style.css":
-        abort(404)
+    if filename == "css/style.css":
+        return send_from_directory(ROOT, "style.css")
 
-    return send_from_directory(ROOT, "style.css")
+    # The uploaded event photographs currently live in
+    # static/static/images/events in the GitHub repository.
+    if filename.startswith("images/events/"):
+        return send_from_directory(
+            os.path.join(ROOT, "static", "static"),
+            filename
+        )
+
+    abort(404)
 
 
 # --------------------------------------------------
@@ -163,9 +162,23 @@ def send_enquiry_email(data):
 
 @app.get("/")
 def home():
+    event_dir = os.path.join(
+        ROOT, "static", "static", "images", "events"
+    )
+    allowed_extensions = {".jpg", ".jpeg", ".png", ".webp"}
+    event_photos = []
+
+    if os.path.isdir(event_dir):
+        event_photos = sorted(
+            filename
+            for filename in os.listdir(event_dir)
+            if os.path.splitext(filename)[1].lower() in allowed_extensions
+        )
+
     return render_template(
         "index.html",
-        packages=PACKAGES
+        packages=PACKAGES,
+        event_photos=event_photos
     )
 
 
