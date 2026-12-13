@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="eyebrow">INDEPENDENT PHOTOGRAPHY · UK</p>
+    <h1>Stories worth<br><em>looking back on.</em></h1>
+    <p class="hero-intro">A thoughtful approach to photography. Honest moments, considered details and images that stay with you.</p>
+    <a class="button button-dark" href="#work">Explore the work <span>↘</span></a>
+  </div>
+  <div class="hero-image image-placeholder hero-frame" role="img" aria-label="Add your featured photograph">
+    <span>YOUR FEATURED IMAGE</span>
+    <small>Replace with a photograph in static/images</small>
+  </div>
+  <div class="hero-index"><span>01</span><span>PORTFOLIO / 2026</span></div>
+</section>
+
+<section class="intro section-wrap" id="about">
+  <p class="eyebrow">A LITTLE ABOUT H</p>
+  <div>
+    <h2>Photography with<br><em>feeling and intention.</em></h2>
+    <p class="body-copy">H Photography is about seeing the ordinary differently. From portraits and events to creative projects, every session is approached with care, curiosity and an eye for the details that make a moment yours.</p>
+    <a class="text-link" href="#contact">Let's create something <span>↗</span></a>
+  </div>
+</section>
+
+<section class="work-section section-wrap" id="work">
+  <div class="section-heading">
+    <div><p class="eyebrow">SELECTED WORK</p><h2>A few frames.</h2></div>
+    <p class="muted">A selection of moments, places<br>and perspectives.</p>
+  </div>
+  <div class="gallery">
+    <figure class="gallery-item gallery-tall">
+      <div class="image-placeholder photo-one"><span>IMAGE 01</span></div>
+      <figcaption><span>01 / PORTRAIT</span><span>People & personality</span></figcaption>
+    </figure>
+    <figure class="gallery-item gallery-wide">
+      <div class="image-placeholder photo-two"><span>IMAGE 02</span></div>
+      <figcaption><span>02 / STREET</span><span>Life in motion</span></figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <div class="image-placeholder photo-three"><span>IMAGE 03</span></div>
+      <figcaption><span>03 / CREATIVE</span><span>Details & atmosphere</span></figcaption>
+    </figure>
+  </div>
+  <p class="gallery-note">Replace the image placeholders with your own photographs before publishing.</p>
+</section>
+
+<section class="packages-section" id="packages">
+  <div class="section-wrap">
+    <div class="section-heading">
+      <div><p class="eyebrow">WORK TOGETHER</p><h2>Choose your <em>experience.</em></h2></div>
+      <p class="muted">Every project is different.<br>Let's find the right fit.</p>
+    </div>
+    <div class="package-grid">
+      {% for package in packages %}
+      <article class="package-card {% if package.featured %}featured{% endif %}">
+        {% if package.featured %}<span class="package-label">MOST POPULAR</span>{% endif %}
+        <p class="package-number">0{{ loop.index }}</p>
+        <h3>{{ package.name }}</h3>
+        <p class="package-tagline">{{ package.tagline }}</p>
+        <p class="package-description">{{ package.description }}</p>
+        <ul>{% for item in package.includes %}<li>{{ item }}</li>{% endfor %}</ul>
+        <a class="text-link" href="#contact" data-package="{{ package.name }}">Enquire about this <span>↗</span></a>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="pricing-note">Pricing is tailored to the project. Get in touch for a personalised quote.</p>
+  </div>
+</section>
+
+<section class="contact-section section-wrap" id="contact">
+  <div class="contact-copy">
+    <p class="eyebrow">YOUR TURN</p>
+    <h2>Have something<br>in <em>mind?</em></h2>
+    <p class="body-copy">Tell me a little about what you're looking for. I'll get back to you to talk through the details.</p>
+    <div class="email-block">
+      <span class="eyebrow">PREFER EMAIL?</span>
+      <!-- Replace the address in this link with your real business email. -->
+      <a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com ↗</a>
+    </div>
+  </div>
+  <div class="form-panel">
+    <h3>Enquiry form</h3>
+    <p class="muted">A few details to get us started.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="notice notice-{{ category }}" role="status">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form action="{{ url_for('enquire') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Name" required>
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+      <label for="package">What are you interested in?</label>
+      <select id="package" name="package" required>
+        <option value="">Choose a package</option>
+        {% for package in packages %}<option value="{{ package.name }}">{{ package.name }}</option>{% endfor %}
+      </select>
+      <label for="date">Preferred date <span class="optional">(optional)</span></label>
+      <input id="date" name="date" type="date">
+      <label for="message">Tell me about your project</label>
+      <textarea id="message" name="message" rows="5" maxlength="4000" placeholder="The idea, the location, the occasion..." required></textarea>
+      <button class="button button-dark submit-button" type="submit">Send enquiry <span>↗</span></button>
+      <small class="form-disclaimer">Your details will only be used to respond to this enquiry.</small>
+    </form>
+  </div>
+</section>
+<script>
+  document.querySelectorAll('[data-package]').forEach(link => {
+    link.addEventListener('click', () => {
+      const select = document.querySelector('#package');
+      if (select) select.value = link.dataset.package;
+    });
+  });
+</script>
+{% endblock %}

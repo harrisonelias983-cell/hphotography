@@ -1,0 +1,1 @@
+Add your own licensed photography to this folder, then update the gallery in templates/index.html.
