@@ -2,23 +2,29 @@
 {% block content %}
 <section class="hero" id="top">
   <div class="hero-copy">
-    <p class="eyebrow">INDEPENDENT PHOTOGRAPHY · UK</p>
-    <h1>Stories worth<br><em>looking back on.</em></h1>
-    <p class="hero-intro">A thoughtful approach to photography. Honest moments, considered details and images that stay with you.</p>
+    <p class="eyebrow">EVENT PHOTOGRAPHY · UK</p>
+    <h1>Events worth<br><em>remembering.</em></h1>
+    <p class="hero-intro">Professional event photography capturing the atmosphere, people and moments that make every occasion unique.</p>
     <a class="button button-dark" href="#work">Explore the work <span>↘</span></a>
   </div>
-  <div class="hero-image image-placeholder hero-frame" role="img" aria-label="Add your featured photograph">
-    <span>YOUR FEATURED IMAGE</span>
-    <small>Replace with a photograph in static/images</small>
+  {% if event_photos %}
+  <div class="hero-image hero-frame">
+    <img class="hero-photo" src="{{ url_for('static', filename='images/events/' ~ event_photos[0]) }}" alt="Event photography by H Photography">
   </div>
+  {% else %}
+  <div class="hero-image image-placeholder hero-frame">
+    <span>EVENT PHOTOGRAPHY</span>
+    <small>Your event photographs will appear here</small>
+  </div>
+  {% endif %}
   <div class="hero-index"><span>01</span><span>PORTFOLIO / 2026</span></div>
 </section>
 
 <section class="intro section-wrap" id="about">
   <p class="eyebrow">A LITTLE ABOUT H</p>
   <div>
-    <h2>Photography with<br><em>feeling and intention.</em></h2>
-    <p class="body-copy">H Photography is about seeing the ordinary differently. From portraits and events to creative projects, every session is approached with care, curiosity and an eye for the details that make a moment yours.</p>
+    <h2>Events captured with<br><em>feeling and intention.</em></h2>
+    <p class="body-copy">H Photography captures the atmosphere and important details of events, from the big moments to the candid interactions in between. Every occasion is approached with care so you can look back on it for years to come.</p>
     <a class="text-link" href="#contact">Let's create something <span>↗</span></a>
   </div>
 </section>
@@ -26,24 +32,22 @@
 <section class="work-section section-wrap" id="work">
   <div class="section-heading">
     <div><p class="eyebrow">SELECTED WORK</p><h2>A few frames.</h2></div>
-    <p class="muted">A selection of moments, places<br>and perspectives.</p>
+    <p class="muted">A collection of celebrations,<br>people and memorable moments.</p>
   </div>
+  {% if event_photos %}
   <div class="gallery">
-    <figure class="gallery-item gallery-tall">
-      <div class="image-placeholder photo-one"><span>IMAGE 01</span></div>
-      <figcaption><span>01 / PORTRAIT</span><span>People & personality</span></figcaption>
-    </figure>
-    <figure class="gallery-item gallery-wide">
-      <div class="image-placeholder photo-two"><span>IMAGE 02</span></div>
-      <figcaption><span>02 / STREET</span><span>Life in motion</span></figcaption>
-    </figure>
+    {% for photo in event_photos %}
     <figure class="gallery-item">
-      <div class="image-placeholder photo-three"><span>IMAGE 03</span></div>
-      <figcaption><span>03 / CREATIVE</span><span>Details & atmosphere</span></figcaption>
+      <div class="event-photo-wrap">
+        <img class="gallery-photo" src="{{ url_for('static', filename='images/events/' ~ photo) }}" alt="Event photography by H Photography" loading="lazy">
+      </div>
+      <figcaption><span>{{ "%02d"|format(loop.index) }} / EVENT</span><span>Event photography</span></figcaption>
     </figure>
+    {% endfor %}
   </div>
-  <p class="gallery-note">Replace the image placeholders with your own photographs before publishing.</p>
-</section>
+  {% else %}
+  <p class="gallery-note">Event photographs will appear here soon.</p>
+  {% endif %}</section>
 
 <section class="packages-section" id="packages">
   <div class="section-wrap">
