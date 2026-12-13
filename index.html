@@ -93,9 +93,9 @@
         {% endfor %}
       {% endif %}
     {% endwith %}
-    <form action="{{ url_for('enquire') }}" method="post">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <div class="honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <form action="https://formspree.io/f/xqpbqlqv" method="post">
+      <input type="hidden" name="_subject" value="New H Photography enquiry">
+      <div class="honeypot" aria-hidden="true"><label>Leave this field empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
       <label for="name">Your name</label>
       <input id="name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Name" required>
       <label for="email">Email address</label>
